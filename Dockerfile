@@ -3,7 +3,7 @@ FROM node:20-slim AS build
 WORKDIR /app
 
 COPY package.json package-lock.json* .npmrc* ./
-RUN npm install --legacy-peer-deps
+RUN npm ci --legacy-peer-deps
 
 COPY index.html vite.config.ts tsconfig.json tsconfig.node.json biome.json ./
 COPY src ./src
